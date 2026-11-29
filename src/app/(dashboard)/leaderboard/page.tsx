@@ -1,10 +1,10 @@
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
-export default function VoicesPage(){
+export default function LeaderboardPage(){
     return(
         <div>
             <SidebarTrigger />
-            <p className="text-center my-5">Voices page</p>
+            <p className="text-center my-5">Leaderboard Page</p>
         </div>
     )
 }

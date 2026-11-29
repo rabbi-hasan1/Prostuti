@@ -21,13 +21,13 @@ import {
 import {
   type LucideIcon,
   Home,
-  LayoutGrid,
-  AudioLines,
-  Volume2,
   Settings,
   Headphones,
-  MicAudioLines,
-  Music,
+  Store,
+  Podium,
+  FileTextIcon,
+  Bookmark,
+  FlaskConical,
 } from "lucide-react";
 import Link from "next/link";
 import { AvatarDropdown } from "@/components/common/user-button";
@@ -96,30 +96,30 @@ export default function DashboardSidebar() {
       icon: Home,
     },
     {
-      title: "Explore voices",
-      url: "/voices",
-      icon: LayoutGrid,
+      title: "Question-bank",
+      url: "/question-bank",
+      icon: Store,
     },
     {
-      title: "Text to speech",
-      url: "/text-to-speech",
-      icon: AudioLines,
+      title: "Mock Test",
+      url: "/mock-test",
+      icon: FlaskConical,
     },
     {
-      title: "Voice cloning",
-      url: "/voice-cloning",
-      icon: Volume2,
+      title: "Leaderboard",
+      url: "/leaderboard",
+      icon: Podium,
     },
    
     {
-      title: "Speech to text",
-      url: "/speech-to-text",
-      icon: MicAudioLines
+      title: "Notes",
+      url: "/notes",
+      icon: FileTextIcon
     },
      {
-      title:"Music",
-      url:"/music",
-      icon: Music
+      title:"Saved",
+      url:"/saved",
+      icon: Bookmark
     }
   ];
 
@@ -153,11 +153,7 @@ export default function DashboardSidebar() {
           </span>
           <SidebarTrigger className="ml-auto lg:hidden" />
         </div>
-        <SidebarMenu>
-          <SidebarMenuItem>{/* organization */}</SidebarMenuItem>
-        </SidebarMenu>
       </SidebarHeader>
-      <div className="border-b border-dashed border-border" />
       <SidebarContent>
         <NavSection items={mainMenueItems} pathname={pathname} />
         <NavSection label="Others" items={otherMenuItems} pathname={pathname} />
