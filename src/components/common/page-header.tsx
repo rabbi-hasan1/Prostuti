@@ -13,7 +13,7 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-center justify-between border-b px-4 py-3 ",
+        "flex flex-center justify-between border-b px-1.5 md:px-4  py-3 ",
         className,
       )}
     >
@@ -21,9 +21,9 @@ export function PageHeader({
         <SidebarTrigger />
         <h1 className=" text-balance font-semibold tracking-tight">{title}</h1>
       </div>
-      <div className="flex flex-center gap-3 items-center">
-        <Button variant="outline" size="sm" className="py-4">
-          FeedBack
+      <div className="flex flex-center gap-2 items-center">
+        <Button variant="outline" >
+          Point
         </Button>
 
         <Button variant="outline" size="default">

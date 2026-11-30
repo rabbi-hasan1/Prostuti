@@ -5,6 +5,7 @@ export default function NotesPage(){
         <div>
             <SidebarTrigger />
             <h1 className="text-2xl text-center m-8">Notes page</h1>
+         
         </div>
     )
 }
