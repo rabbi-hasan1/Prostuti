@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
+import type { StaticImageData } from "next/image";
 import { usePathname } from "next/navigation";
-
 import {
   Sidebar,
   SidebarContent,
@@ -17,25 +17,13 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
-
-import {
-  type LucideIcon,
-  Home,
-  Settings,
-  Headphones,
-  Store,
-  Podium,
-  FileTextIcon,
-  Bookmark,
-  FlaskConical,
-} from "lucide-react";
 import Link from "next/link";
 import { AvatarDropdown } from "@/components/common/user-button";
 
 interface MenuItem {
   title: string;
   url?: string;
-  icon: LucideIcon;
+  icon: string;
   onClick?: () => void;
 }
 
@@ -46,9 +34,9 @@ interface NavSectionProps {
 }
 
 function NavSection({ label, items, pathname }: NavSectionProps) {
-    const {setOpenMobile} = useSidebar();
+  const { setOpenMobile } = useSidebar();
   return (
-    <SidebarGroup className="peer-data-[active=true]/menu-button:opacity-100">
+    <SidebarGroup className="peer-data-[active=true]/menu-button:opacity-100 ">
       {label && (
         <SidebarGroupLabel className="text-[13px] uppercase text-muted-foreground">
           {label}
@@ -61,9 +49,9 @@ function NavSection({ label, items, pathname }: NavSectionProps) {
             const href = item.url?.startsWith("/") ? item.url : `/${item.url}`;
 
             const isActive =
-              href === "/"
+              item.url === "/"
                 ? pathname === "/"
-                : pathname === href || pathname.startsWith(`${href}/`);
+                : pathname === item.url || pathname.startsWith(`${item.url}/`);
 
             return (
               <SidebarMenuItem key={item.title}>
@@ -72,9 +60,33 @@ function NavSection({ label, items, pathname }: NavSectionProps) {
                   isActive={isActive}
                   tooltip={item.title}
                   onClick={() => setOpenMobile(false)}
-                  className="h-9 px-3 py-2 my-0.5 text-[14px] tracking-tight font-medium border border-transparent data-[active=true]:border-border "
+                  className="
+  h-9 px-3 py-2 my-0.5
+  text-[14px] tracking-tight font-bangla
+  border border-transparent
+  transition-colors duration-200
+
+  data-active:bg-sidebar-accent
+  data-active:border-border
+  data-active:text-sidebar-accent-foreground
+  data-active:font-semibold
+
+  hover:bg-sidebar-accent
+  hover:text-sidebar-accent-foreground
+
+  group-data-[collapsible=icon]:size-8!
+  group-data-[collapsible=icon]:p-0!
+  group-data-[collapsible=icon]:justify-center!
+  group-data-[collapsible=icon]:[&>span]:hidden
+"
                 >
-                  <item.icon />
+                  <Image
+                    src={item.icon as string | StaticImageData}
+                    alt={item.title}
+                    width={22}
+                    height={22}
+                    className="size-5.5 shrink-0 object-contain"
+                  />
                   <span>{item.title}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -91,55 +103,60 @@ export default function DashboardSidebar() {
 
   const mainMenueItems: MenuItem[] = [
     {
-      title: "Dashboard",
+      title: "ড্যাশবোর্ড",
       url: "/",
-      icon: Home,
+      icon: "/home.svg",
     },
     {
-      title: "Question-bank",
+      title: "প্রশ্নব্যাংক",
       url: "/question-bank",
-      icon: Store,
+      icon: "/archive.svg",
     },
     {
-      title: "Mock Test",
+      title: "পরীক্ষা",
       url: "/mock-test",
-      icon: FlaskConical,
+      icon: "/mock-icon-new.svg",
     },
     {
-      title: "Leaderboard",
+      title: "লিডারবোর্ড",
       url: "/leaderboard",
-      icon: Podium,
+      icon: "/leaderboard.svg",
     },
-   
+
     {
-      title: "Notes",
+      title: "নোটস",
       url: "/notes",
-      icon: FileTextIcon
+      icon: "/admission.svg",
     },
-     {
-      title:"Saved",
-      url:"/saved",
-      icon: Bookmark
-    }
+    {
+      title: "হিস্ট্রি",
+      url: "/saved",
+      icon: "/history.svg",
+    },
+    {
+      title: "প্রোগ্রেস",
+      url: "/progress",
+      icon: "/progress.svg",
+    },
   ];
 
   const otherMenuItems: MenuItem[] = [
     {
       title: "Settings",
-      icon: Settings,
-      url:"/users/settings",
+      icon: "/settings.svg",
+      url: "/users/settings",
       onClick: () => {},
     },
     {
       title: "Help and support",
       url: "mailto:rabbi.builds@gmail.com",
-      icon: Headphones,
+      icon: "/admission.svg",
     },
   ];
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="flex flex-col gap-2 pt-4">
+      <SidebarHeader className="flex flex-col gap-2 pt-4 group-data-[collapsible=icon]:mb-3 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center">
         <div className="flex pl-1 items-center gap-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:pl-0">
           <Image
             src="/logo.webp"
