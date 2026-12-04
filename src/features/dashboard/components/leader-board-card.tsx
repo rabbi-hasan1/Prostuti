@@ -33,7 +33,7 @@ export default function LeaderboardCard({
   items?: Entry[];
 }) {
   return (
-    <Card className="flex h-96 w-full flex-col gap-0 overflow-hidden rounded-lg py-0! shadow-sm">
+    <Card className="flex h-96 w-full flex-col gap-0 overflow-hidden rounded-sm py-0! shadow-sm">
       <CardHeader className="border-b bg-muted/40 px-5 py-4">
         <Link
           href="/leaderboard"
