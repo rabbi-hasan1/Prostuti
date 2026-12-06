@@ -9,14 +9,13 @@ type Entry = {
   score: number;
 };
 
-// Replace with real data (props, fetch, server component, etc.)
 const entries: Entry[] = [
-  { id: "1", name: "Amelia Hart", score: 12480 },
-  { id: "2", name: "Noah Rahman", score: 11920 },
-  { id: "3", name: "Sofia Alvarez", score: 10735 },
-  { id: "4", name: "Liam Chen", score: 9860 },
-  { id: "5", name: "Maya Okafor", score: 9410 },
-  { id: "6", name: "Ethan Patel", score: 8925 },
+  { id: "1", name: "Rabbi Hasan", score: 12480 },
+  { id: "2", name: "Habibur Rahman", score: 11920 },
+  { id: "3", name: "Sakib Khan", score: 10735 },
+  { id: "4", name: "Shamim Hasan", score: 9860 },
+  { id: "5", name: "Maya Aktar", score: 9410 },
+  { id: "6", name: "Pavel Hasan", score: 8925 },
 ];
 
 function initials(name: string) {
@@ -64,15 +63,6 @@ export default function LeaderboardCard({
               return (
                 <Link href={`/players/${entry.id}`} key={entry.id}>
                   <li className="flex items-center gap-2 px-5 py-3 border-b  transition-colors hover:bg-muted/40">
-                    <span
-                      className={cn(
-                        "w-5 text-sm tabular-nums text-muted-foreground",
-                        rank === 1 && "font-semibold text-foreground",
-                      )}
-                    >
-                      {rank}
-                    </span>
-
                     <span
                       aria-hidden
                       className={cn(

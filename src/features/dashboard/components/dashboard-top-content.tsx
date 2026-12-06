@@ -40,7 +40,7 @@ const items: cardDataTypes[] = [
 
 export default function DashboardTopContent() {
   return (
-    <Card className=" rounded-sm [--card-spacing:--spacing(4)] w-full h-fit shadow-sm">
+    <Card className=" rounded-sm [--card-spacing:--spacing(2)] w-full h-fit shadow-sm">
       <CardContent>
         <div className="flex flex-row flex-wrap  items-center justify-around gap-3 w-full">
           {items.map((item) => (

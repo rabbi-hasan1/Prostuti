@@ -23,7 +23,7 @@ export function PageHeader({
       </div>
       <div className="flex flex-center gap-2 items-center">
         <Button variant="outline" >
-          Point
+          <span className="font-semibold text-amber-700">10</span>XP
         </Button>
 
         <Button variant="outline" size="default">
