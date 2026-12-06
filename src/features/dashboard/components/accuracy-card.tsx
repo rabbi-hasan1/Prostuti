@@ -9,7 +9,7 @@ function AccuracyCard() {
         <h2 className="text-sm font-semibold tracking-tight text-foreground">
           Accuracy
         </h2>
-        <Link href="/dashboard/accuracy" className="text-xs text-muted-foreground">
+        <Link href="/accuracy" className="text-xs text-muted-foreground">
           <ArrowRight size={16} />
         </Link>
       </div>
