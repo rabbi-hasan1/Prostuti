@@ -1,10 +1,11 @@
-import { SidebarTrigger } from "@/components/ui/sidebar";
-
+import { PageHeader } from "@/components/common/page-header";
 export default function SavedPage() {
   return (
-    <div>
-      <SidebarTrigger />
-      <h1 className="text-2xl text-center m-8">Saved page</h1>
-    </div>
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-background">
+          <PageHeader title="হিস্ট্রি" className="shrink-0" />
+          <div className="flex-1 overflow-auto p-4">
+            <p>Saved content goes here.</p>
+          </div>
+        </div>
   );
 }

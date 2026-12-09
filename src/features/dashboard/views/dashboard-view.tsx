@@ -10,7 +10,7 @@ import RecentExamCard from "../components/recent-exam-acrd";
 function DashboardView() {
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-background">
-      <PageHeader title="Dashboard" className="shrink-0" />
+      <PageHeader title="ড্যাশবোর্ড" className="shrink-0" />
 
       <main className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 p-3 lg:grid-cols-12 lg:gap-4 lg:p-4">

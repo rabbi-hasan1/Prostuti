@@ -6,7 +6,7 @@ export function QuestionBankhLayout({
 }) {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <PageHeader title="Question Bank" />
+      <PageHeader title="প্রশ্নব্যাংক" />
       {children}
     </div>
   );
